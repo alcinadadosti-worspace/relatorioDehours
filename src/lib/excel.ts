@@ -28,6 +28,12 @@ const EXCLUDED_NAMES = new Set([
   'maria tatiane oliveira santos',
   'alekson fernandes moura', // trabalha, mas não bate ponto
   'luis henrique batista dos santos',
+  // desligados, não vieram no export até 30/11 (08/12)
+  'jonathan henrique da conceicao silva',
+  'juliana francine marques da silva',
+  'maria jeane da silva santos',
+  'thalys gomes dos santos',
+  'yasmim da rocha bezerra barbosa',
 ]);
 
 const NON_NAME_PREFIXES = [
