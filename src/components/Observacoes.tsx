@@ -18,8 +18,19 @@ interface AvisoGestor {
   mensagem: string;
 }
 
-// Export de 01/10 a 08/11 (18/11): todas as equipes estão na data do título
-const AVISOS_GESTOR: AvisoGestor[] = [];
+// Export de 01/10 a 30/11 (08/12): estas pessoas ainda não foram ajustadas até a data do título
+const AVISOS_GESTOR: AvisoGestor[] = [
+  {
+    gestor: 'Keliany Cordeiro',
+    mensagem:
+      'ainda não tem os pontos de Bruna Soares Siqueira, Edlane Silva de Lima e Yasmin Abilia Ferro da Silva ajustados até o dia 30/11',
+  },
+  {
+    gestor: 'Maria Taciane Pereira Barbosa',
+    mensagem:
+      'ainda não tem os pontos de Ana Paula Amaral Santos Ismerim, Caroline leite dos santos, Evellyn Vitória Nunes Santos e Rayanne Maria dos Santos Moca ajustados até o dia 30/11',
+  },
+];
 
 function visibleFor(list: FlaggedColab[], auth: AuthSession): FlaggedColab[] {
   if (auth.isMaster) return list;
