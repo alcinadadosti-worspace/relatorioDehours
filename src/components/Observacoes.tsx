@@ -18,17 +18,32 @@ interface AvisoGestor {
   mensagem: string;
 }
 
-// Export de 01/10 a 30/11 (08/12): estas pessoas ainda não foram ajustadas até a data do título
+// Atualização de 14/12: o título vale até 11/12; estas equipes vieram em planilha própria, com outra data
 const AVISOS_GESTOR: AvisoGestor[] = [
   {
+    gestor: 'Alberto Luiz Marinho Batista',
+    mensagem: 'está com os pontos da equipe ajustados até o dia 08/12',
+  },
+  {
     gestor: 'Keliany Cordeiro',
+    mensagem: 'está com os pontos da equipe ajustados até o dia 08/12',
+  },
+  {
+    gestor: 'Kemilly Rafaelly Souza Silva',
+    mensagem: 'está com os pontos da equipe ajustados até o dia 08/12',
+  },
+  {
+    gestor: 'Romulo Jose Santos Lisboa',
     mensagem:
-      'ainda não tem os pontos de Bruna Soares Siqueira, Edlane Silva de Lima e Yasmin Abilia Ferro da Silva ajustados até o dia 30/11',
+      'está com os pontos de Ana Clara de Matos Chagas, Erick Café Santos Júnior, Gessica Aparecida Dos Santos e Jordelle Meygre Costa De Oliveira ajustados até o dia 30/11',
   },
   {
     gestor: 'Maria Taciane Pereira Barbosa',
-    mensagem:
-      'ainda não tem os pontos de Ana Paula Amaral Santos Ismerim, Caroline leite dos santos, Evellyn Vitória Nunes Santos e Rayanne Maria dos Santos Moca ajustados até o dia 30/11',
+    mensagem: 'está com os pontos da equipe ajustados até o dia 30/11',
+  },
+  {
+    gestor: 'Leidiane Souza',
+    mensagem: 'está com os pontos de Mariane Santos Sousa ajustados até o dia 30/11',
   },
 ];
 
