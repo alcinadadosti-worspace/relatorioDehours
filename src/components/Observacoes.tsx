@@ -25,6 +25,11 @@ const AVISOS_GESTOR: AvisoGestor[] = [
     mensagem: 'está com os pontos da equipe ajustados até o dia 08/12',
   },
   {
+    gestor: 'Joao Antonio Tavares Santos',
+    mensagem:
+      'está com os pontos da equipe ajustados até o dia 08/12, exceto Sandra da Conceição Freitas, que entrou na equipe agora e está com o saldo até o dia 11/12',
+  },
+  {
     gestor: 'Keliany Cordeiro',
     mensagem: 'está com os pontos da equipe ajustados até o dia 08/12',
   },
