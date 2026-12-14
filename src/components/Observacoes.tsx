@@ -41,10 +41,6 @@ const AVISOS_GESTOR: AvisoGestor[] = [
     gestor: 'Maria Taciane Pereira Barbosa',
     mensagem: 'está com os pontos da equipe ajustados até o dia 30/11',
   },
-  {
-    gestor: 'Leidiane Souza',
-    mensagem: 'está com os pontos de Mariane Santos Sousa ajustados até o dia 30/11',
-  },
 ];
 
 function visibleFor(list: FlaggedColab[], auth: AuthSession): FlaggedColab[] {
