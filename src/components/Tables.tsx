@@ -22,7 +22,11 @@ export function ColaboradoresTable({ records }: ColaboradoresTableProps) {
       let cmp = 0;
       if (sortKey === 'nome') cmp = a.nome.localeCompare(b.nome);
       else if (sortKey === 'gestor') cmp = a.gestor.localeCompare(b.gestor);
-      else cmp = a.minutos - b.minutos;
+      else {
+        // pendentes sempre no fim, nas duas ordens
+        if (!!a.pendente !== !!b.pendente) return a.pendente ? 1 : -1;
+        cmp = a.minutos - b.minutos;
+      }
       return sortDir === 'asc' ? cmp : -cmp;
     });
   }, [records, sortKey, sortDir]);
@@ -46,7 +50,7 @@ export function ColaboradoresTable({ records }: ColaboradoresTableProps) {
       Nome: r.nome,
       Gestor: r.gestor,
       'Saldo Total': r.saldoTotal || formatMinutos(r.minutos),
-      Minutos: r.minutos,
+      Minutos: r.pendente ? '' : r.minutos,
     }));
 
     const ws = XLSX.utils.json_to_sheet(rows);

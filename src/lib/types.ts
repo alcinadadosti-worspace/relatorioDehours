@@ -5,6 +5,7 @@ export interface ColaboradorRecord {
   gestor: string;
   saldoTotal: string; // ex: "-27h11min"
   minutos: number;    // ex: -1631
+  pendente?: boolean; // saldo oculto até o ajuste; não entra em totais nem no ranking
 }
 
 export interface GestorSummary {

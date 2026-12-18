@@ -27,7 +27,7 @@ const AVISOS_GESTOR: AvisoGestor[] = [
   {
     gestor: 'Keliany Cordeiro',
     mensagem:
-      'está com pendência de ajuste nos pontos de Eduarda Pereira Costa Silva e Luciene Tayná Félix da Silva',
+      'está com pendência de ajuste nos pontos de Eduarda Pereira Costa Silva e Luciene Tayná Félix da Silva; até o ajuste, esses saldos não aparecem nem entram nos totais',
   },
   {
     gestor: 'Maria Taciane Pereira Barbosa',

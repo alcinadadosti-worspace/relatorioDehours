@@ -91,7 +91,7 @@ export function RankingChart({ records }: RankingChartProps) {
   const [mode, setMode] = useState<'menor' | 'maior'>('menor');
 
   const sorted = useMemo(() => {
-    const s = [...records].sort((a, b) =>
+    const s = records.filter((r) => !r.pendente).sort((a, b) =>
       mode === 'menor' ? a.minutos - b.minutos : b.minutos - a.minutos
     );
     return s.slice(0, 15);

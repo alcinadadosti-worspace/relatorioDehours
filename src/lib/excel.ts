@@ -36,6 +36,13 @@ const EXCLUDED_NAMES = new Set([
   'yasmim da rocha bezerra barbosa',
 ]);
 
+// Saldo oculto até o gestor ajustar os pontos: aparece "Pendente de ajuste" no lugar do valor.
+// Ao remover alguém daqui, rever também o aviso em AVISOS_GESTOR (Observacoes.tsx).
+const PENDENTES_AJUSTE = new Set([
+  'eduarda pereira costa silva',
+  'luciene tayna felix da silva',
+]);
+
 const NON_NAME_PREFIXES = [
   'relatorio', 'periodo', 'empregador', 'cpf', 'competencia',
   'saldo', 'dias', 'total', 'validade', 'horas praticadas', 'hora excedente',
@@ -135,7 +142,11 @@ function parseReportFormat(rows: unknown[][], gestorMap: Record<string, string>)
 
       if (!isExcluded(currentName)) {
         const gestor = gestorMap[normalizeForExclusion(currentName)] ?? 'Sem Gestor';
-        records.push({ nome: currentName, gestor, saldoTotal, minutos });
+        records.push(
+          PENDENTES_AJUSTE.has(normalizeForExclusion(currentName))
+            ? { nome: currentName, gestor, saldoTotal: 'Pendente de ajuste', minutos: 0, pendente: true }
+            : { nome: currentName, gestor, saldoTotal, minutos }
+        );
       }
       currentName = null;
     }

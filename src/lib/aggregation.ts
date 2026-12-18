@@ -11,15 +11,16 @@ export function groupByGestor(records: ColaboradorRecord[]): GestorSummary[] {
 
   return Array.from(map.entries())
     .map(([gestor, colaboradores]) => {
-      const totalMinutos = colaboradores.reduce((s, c) => s + c.minutos, 0);
+      const comSaldo = colaboradores.filter((c) => !c.pendente);
+      const totalMinutos = comSaldo.reduce((s, c) => s + c.minutos, 0);
       return {
         gestor,
         colaboradores,
         totalMinutos,
-        mediaMinutos: Math.round(totalMinutos / colaboradores.length),
-        positivosCount: colaboradores.filter((c) => c.minutos > 0).length,
-        negativosCount: colaboradores.filter((c) => c.minutos < 0).length,
-        zeradosCount: colaboradores.filter((c) => c.minutos === 0).length,
+        mediaMinutos: comSaldo.length > 0 ? Math.round(totalMinutos / comSaldo.length) : 0,
+        positivosCount: comSaldo.filter((c) => c.minutos > 0).length,
+        negativosCount: comSaldo.filter((c) => c.minutos < 0).length,
+        zeradosCount: comSaldo.filter((c) => c.minutos === 0).length,
       };
     })
     .sort((a, b) => b.totalMinutos - a.totalMinutos);
@@ -27,16 +28,17 @@ export function groupByGestor(records: ColaboradorRecord[]): GestorSummary[] {
 
 export function calculateGlobalStats(records: ColaboradorRecord[]): GlobalStats {
   const gestores = new Set(records.map((r) => r.gestor));
-  const totalMinutos = records.reduce((s, r) => s + r.minutos, 0);
+  const comSaldo = records.filter((r) => !r.pendente);
+  const totalMinutos = comSaldo.reduce((s, r) => s + r.minutos, 0);
 
   return {
     totalColaboradores: records.length,
     totalGestores: gestores.size,
     totalMinutos,
-    positivosCount: records.filter((r) => r.minutos > 0).length,
-    negativosCount: records.filter((r) => r.minutos < 0).length,
-    zeradosCount: records.filter((r) => r.minutos === 0).length,
-    mediaMinutos: records.length > 0 ? Math.round(totalMinutos / records.length) : 0,
+    positivosCount: comSaldo.filter((r) => r.minutos > 0).length,
+    negativosCount: comSaldo.filter((r) => r.minutos < 0).length,
+    zeradosCount: comSaldo.filter((r) => r.minutos === 0).length,
+    mediaMinutos: comSaldo.length > 0 ? Math.round(totalMinutos / comSaldo.length) : 0,
   };
 }
 
