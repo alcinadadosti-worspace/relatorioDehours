@@ -25,6 +25,11 @@ const AVISOS_GESTOR: AvisoGestor[] = [
     mensagem: 'está com os pontos de Alberto Guilherme Da Silva Martins ajustados até o dia 08/12',
   },
   {
+    gestor: 'Keliany Cordeiro',
+    mensagem:
+      'está com pendência de ajuste nos pontos de Eduarda Pereira Costa Silva e Luciene Tayná Félix da Silva',
+  },
+  {
     gestor: 'Maria Taciane Pereira Barbosa',
     mensagem: 'ainda não tem os pontos de Mariane Santos Sousa ajustados até o dia 13/12',
   },
